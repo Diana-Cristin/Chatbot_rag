@@ -20,7 +20,7 @@ faiss-cpu==1.8.0
 numpy==1.24.3
 
 # AI API
-groq==0.4.1
+groq>=0.11.0
 
 # Utilities
 python-dotenv==1.0.0
