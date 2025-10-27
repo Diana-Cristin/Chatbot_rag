@@ -27,3 +27,7 @@ python-dotenv==1.0.0
 nest-asyncio==1.5.8
 requests==2.31.0
 pyngrok==7.4.1
+
+# Testing
+pytest==7.4.3
+pydantic==2.5.0
