@@ -2,7 +2,8 @@ import os
 import requests
 import gradio as gr
 
-BACKEND = "https://my-back-196080452325.us-central1.run.app"  # cambia si usas otro host/puerto
+# Use environment variable for backend URL, fallback to localhost for local development
+BACKEND = os.getenv("BACKEND_URL", "http://localhost:8080")
 
 def subir_pdf(pdf_path: str):
     """Envía el archivo como multipart/form-data con el campo 'file'."""
@@ -60,6 +61,6 @@ with gr.Blocks(title="Chat sobre tu PDF") as demo:
     btn_enviar = gr.Button("Enviar")
     btn_enviar.click(fn=chatear, inputs=[msg, chatbot], outputs=chatbot)
 
-# En Colab puedes usar share=True para obtener un enlace público
-port = int(os.getenv("PORT", "8080"))  # Cloud Run asigna el PORT
+# Launch the Gradio app
+port = int(os.getenv("PORT", "7860"))  # Use 7860 as default for Gradio
 demo.launch(server_name="0.0.0.0", server_port=port, show_api=False)
