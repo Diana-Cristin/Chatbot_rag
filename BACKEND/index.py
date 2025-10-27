@@ -123,6 +123,11 @@ def generate_response(prompt, context):
 app = FastAPI()
 
 
+@app.get("/health")
+async def health_check():
+    return {"status": "healthy", "service": "pdf-chat-backend"}
+
+
 @app.post("/upload_pdf")
 async def upload_pdf(file: UploadFile):
     # Usar una ruta relativa y crear la carpeta si no existe
